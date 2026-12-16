@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>لعنة الفراعنة</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;text-align:center;
+ font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#29466d,#111b32 65%,#080e1b);
+}
+header{padding:17px 8px 8px}
+h1{margin:3px;color:#ffdc82;font-size:27px;text-shadow:0 2px 12px #d58a22}
+.sub{color:#c3d3e8;font-size:12px}
+.panel{
+ width:min(94vw,440px);margin:12px auto;padding:12px;
+ background:#172944;border:1px solid #b58a42;
+ border-radius:15px;box-shadow:0 7px 20px #0007;
+}
+.stats{display:flex;justify-content:space-around;gap:7px}
+.stat{flex:1;background:#0d1a2d;border:1px solid #536c88;border-radius:10px;padding:8px 3px}
+.stat b{display:block;color:#ffdc82;font-size:22px}
+.stat span{font-size:11px;color:#c6d5e8}
+.goal{color:#ffe4a0;font-size:13px;margin:12px 0}
+#board{
+ width:min(94vw,440px);aspect-ratio:1;margin:12px auto;
+ padding:6px;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;
+ background:linear-gradient(145deg,#c59a50,#48331e 50%,#d8b76e);
+ border:3px solid #e6c77d;border-radius:15px;
+ box-shadow:0 10px 28px #0009;touch-action:none;
+}
+.cell{
+ min-width:0;min-height:0;border-radius:8px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#294463,#101d32);
+ position:relative;user-select:none;
+}
+.gem{
+ width:84%;height:84%;display:grid;place-items:center;
+ font-size:clamp(18px,5.4vw,29px);
+ border-radius:9px;text-shadow:0 3px 4px #0009;
+ box-shadow:inset 2px 2px 5px #ffffff66,inset -3px -4px 7px #0007,0 3px 4px #0008;
+}
+.g0{background:linear-gradient(145deg,#fff3a8,#e8ad28,#966016)}
+.g1{background:linear-gradient(145deg,#a8f5ff,#23b7df,#125c8b)}
+.g2{background:linear-gradient(145deg,#ffb5d4,#e43d86,#85174e)}
+.g3{background:linear-gradient(145deg,#d7bdff,#8655dc,#422078)}
+.g4{background:linear-gradient(145deg,#bdffd5,#38bd79,#12613f)}
+.g5{background:linear-gradient(145deg,#ffc99d,#e56e36,#8e321b)}
+.cell.selected{outline:3px solid #fff0a0;outline-offset:-3px;filter:brightness(1.3)}
+.special{position:absolute;bottom:0;right:1px;font-size:12px;color:#fff2a5}
+.tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tool{
+ width:68px;height:68px;border-radius:12px;
+ border:2px solid #d9b86e;background:linear-gradient(145deg,#344c69,#14233b);
+ color:white;font-size:25px;
+}
+.tool small{display:block;font-size:10px;color:#ffe5a5}
+.tool.active{outline:3px solid #fff2a0;background:#79551d}
+#message{min-height:26px;color:#ffdf94;font-size:13px;margin:10px}
+#restart{
+ background:linear-gradient(#f0d17b,#a87528);border:0;
+ border-radius:20px;padding:10px 24px;color:#241707;
+ font-weight:bold;margin:8px;
+}
+#overlay{
+ display:none;position:fixed;inset:0;background:#050b16dd;
+ align-items:center;justify-content:center;z-index:10;
+}
+.dialog{background:#172944;border:2px solid #d6ad5c;border-radius:20px;padding:25px;width:85%}
+.dialog h2{color:#ffdc82}
+</style>
+</head>
+<body>
+<header>
+<h1>𓂀 لعنة الفراعنة 𓂀</h1>
+<div class="sub">رحلة المجوهرات السحرية داخل معابد مصر القديمة</div>
+</header>
+
+<div class="panel">
+ <div class="stats">
+  <div class="stat"><b id="score">0</b><span>النقاط</span></div>
+  <div class="stat"><b id="moves">25</b><span>الحركات المتبقية</span></div>
+  <div class="stat"><b id="level">1</b><span>المرحلة</span></div>
+ </div>
+ <div class="goal">اجمع <b id="target">1500</b> نقطة لفتح بوابة المعبد</div>
+ <div id="board"></div>
+ <div style="color:#f5d27b;margin:12px 0 8px">الأدوات السحرية</div>
+ <div class="tools">
+  <button class="tool" data-tool="scarab">🪲<small>الجعران ×2</small></button>
+  <button class="tool" data-tool="ankh">☥<small>عنخ ×2</small></button>
+  <button class="tool" data-tool="hammer">🔨<small>المطرقة ×2</small></button>
+  <button class="tool" data-tool="eye">𓂀<small>عين حورس ×2</small></button>
+ </div>
+ <div id="message">اسحب جوهرة ناحية جوهرة مجاورة لتبديل مكانهما</div>
+ <button id="restart">إعادة المرحلة</button>
+</div>
+
+<div id="overlay">
+ <div class="dialog">
+  <h2 id="resultTitle">أحسنت!</h2>
+  <p id="resultText"></p>
+  <button id="next">متابعة</button>
+ </div>
+</div>
+</body>
+</html>
+
+<script>
+const boardEl=document.getElementById("board");
+const SIZE=8;
+const icons=["💎","🔴","🟢","🟣","🟡","🔷"];
+let gems=[],score=0,moves=25,selected=-1,locked=false;
+let tool=null;
+let counts={scarab:2,ankh:2,hammer:2,eye:2};
+let finished=false;
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rand=()=>Math.floor(Math.random()*6);
+const pos=(r,c)=>r*SIZE+c;
+
+function newGame(){
+ score=0;moves=25;finished=false;selected=-1;locked=false;tool=null;
+ gems=[];
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  let g=rand();
+  while((c>=2&&g===gems[pos(r,c-1)].g&&g===gems[pos(r,c-2)].g)||
+        (r>=2&&g===gems[pos(r-1,c)].g&&g===gems[pos(r-2,c)].g))g=rand();
+  gems.push({g,s:null});
+ }
+ document.getElementById("overlay").style.display="none";
+ document.getElementById("message").textContent="ابدأ المغامرة!";
+ update();draw();
+}
+
+function update(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("moves").textContent=moves;
+ document.getElementById("target").textContent=1500;
+ document.querySelectorAll(".tool").forEach(b=>{
+  b.querySelector("small").textContent=
+   ({scarab:"الجعران",ankh:"عنخ",hammer:"المطرقة",eye:"عين حورس"})[b.dataset.tool]+" ×"+counts[b.dataset.tool];
+  b.classList.toggle("active",tool===b.dataset.tool);
+  b.disabled=counts[b.dataset.tool]<=0;
+ });
+}
+
+function draw(){
+ boardEl.innerHTML="";
+ gems.forEach((g,i)=>{
+  const cell=document.createElement("div");
+  cell.className="cell"+(selected===i?" selected":"");
+  cell.dataset.i=i;
+  const gem=document.createElement("div");
+  gem.className="gem g"+g.g;
+  gem.textContent=icons[g.g];
+  cell.appendChild(gem);
+  if(g.s){
+   const sp=document.createElement("span");
+   sp.className="special";
+   sp.textContent=g.s==="row"?"↔":g.s==="col"?"↕":"✦";
+   cell.appendChild(sp);
+  }
+  boardEl.appendChild(cell);
+ });
+}
+
+function matches(){
+ const found=new Set();
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   let i=pos(r,c),g=gems[i].g;
+   if(c<=5&&g===gems[pos(r,c+1)].g&&g===gems[pos(r,c+2)].g){
+    let x=c;
+    while(x<SIZE&&gems[pos(r,x)].g===g){found.add(pos(r,x));x++}
+   }
+   if(r<=5&&g===gems[pos(r+1,c)].g&&g===gems[pos(r+2,c)].g){
+    let y=r;
+    while(y<SIZE&&gems[pos(y,c)].g===g){found.add(pos(y,c));y++}
+   }
+  }
+ }
+ return found;
+}
+
+function specialAt(found){
+ for(let i of found){
+  let r=Math.floor(i/SIZE),c=i%SIZE,g=gems[i].g;
+  let h=1,v=1;
+  while(c+h<SIZE&&gems[pos(r,c+h)].g===g)h++;
+  while(r+v<SIZE&&gems[pos(r+v,c)].g===g)v++;
+  if(h>=5||v>=5)return [i,"rainbow"];
+  if(h>=4)return [i,"row"];
+  if(v>=4)return [i,"col"];
+ }
+ return null;
+}
+
+function expand(found){
+ let out=new Set(found);
+ for(let i of found){
+  let s=gems[i].s;
+  if(!s)continue;
+  let r=Math.floor(i/SIZE),c=i%SIZE;
+  if(s==="row")for(let x=0;x<SIZE;x++)out.add(pos(r,x));
+  if(s==="col")for(let y=0;y<SIZE;y++)out.add(pos(y,c));
+  if(s==="rainbow"){
+   let color=gems[i].g;
+   gems.forEach((g,j)=>{if(g.g===color)out.add(j)});
+  }
+ }
+ return out;
+}
+
+async function clearMatches(){
+ let loops=0;
+ while(loops++<15){
+  let found=matches();
+  if(!found.size)break;
+  let sp=specialAt(found);
+  if(sp){
+   found.delete(sp[0]);
+   gems[sp[0]].s=sp[1];
+  }
+  found=expand(found);
+  found.forEach(i=>{gems[i]=null});
+  score+=found.size*60;
+  update();draw();
+  await sleep(180);
+  for(let c=0;c<SIZE;c++){
+   let column=[];
+   for(let r=SIZE-1;r>=0;r--)if(gems[pos(r,c)])column.push(gems[pos(r,c)]);
+   while(column.length<SIZE)column.push({g:rand(),s:null});
+   for(let r=SIZE-1;r>=0;r--)gems[pos(r,c)]=column[SIZE-1-r];
+  }
+  draw();
+  await sleep(160);
+ }
+ update();draw();
+}
+
+function endCheck(){
+ if(score>=1500){
+  finished=true;
+  document.getElementById("resultTitle").textContent="🏆 انتصرت!";
+  document.getElementById("resultText").textContent="نجحت في جمع الجواهر وفتحت بوابة المعبد!";
+  document.getElementById("next").textContent="إعادة اللعب";
+  document.getElementById("overlay").style.display="flex";
+ }else if(moves<=0){
+  finished=true;
+  document.getElementById("resultTitle").textContent="انتهت الحركات";
+  document.getElementById("resultText").textContent="لم تحقق الهدف هذه المرة. حاول من جديد!";
+  document.getElementById("next").textContent="إعادة المرحلة";
+  document.getElementById("overlay").style.display="flex";
+ }
+}
+
+async function swap(a,b){
+ if(locked||finished||Math.abs(a-b)!==1&&Math.abs(a-b)!==SIZE)return;
+ if(Math.abs(a-b)===1&&Math.floor(a/SIZE)!==Math.floor(b/SIZE))return;
+ if(tool){useTool(b);return}
+ locked=true;
+ [gems[a],gems[b]]=[gems[b],gems[a]];
+ draw();
+ if(!matches().size&&!gems[a].s&&!gems[b].s){
+  await sleep(180);
+  [gems[a],gems[b]]=[gems[b],gems[a]];
+  draw();locked=false;return;
+ }
+ moves--;
+ await clearMatches();
+ endCheck();
+ locked=false;
+}
+
+boardEl.addEventListener("pointerdown",e=>{
+ const cell=e.target.closest(".cell");
+ if(!cell||locked||finished)return;
+ selected=+cell.dataset.i;
+ boardEl.setPointerCapture?.(e.pointerId);
+ draw();
+});
+boardEl.addEventListener("pointerup",e=>{
+ const cell=e.target.closest(".cell");
+ if(!cell||locked||finished){selected=-1;return}
+ const end=+cell.dataset.i,start=selected;
+ selected=-1;
+ if(start<0)return;
+ if(tool){useTool(end);return}
+ if(start===end)return;
+ swap(start,end);
+});
+boardEl.addEventListener("pointercancel",()=>{selected=-1;draw()});
+
+function useTool(i){
+ if(!tool||counts[tool]<=0||locked||finished)return;
+ locked=true;
+ const r=Math.floor(i/SIZE),c=i%SIZE;
+ let removed=new Set();
+ if(tool==="scarab")for(let x=0;x<SIZE;x++)removed.add(pos(r,x));
+ if(tool==="ankh")for(let y=0;y<SIZE;y++)removed.add(pos(y,c));
+ if(tool==="hammer"){
+  for(let y=Math.max(0,r-1);y<=Math.min(7,r+1);y++)
+   for(let x=Math.max(0,c-1);x<=Math.min(7,c+1);x++)removed.add(pos(y,x));
+ }
+ if(tool==="eye"){
+  let color=gems[i].g;
+  gems.forEach((g,j)=>{if(g.g===color)removed.add(j)});
+ }
+ counts[tool]--;tool=null;
+ removed.forEach(j=>{gems[j]=null});
+ score+=removed.size*60;
+ for(let c=0;c<SIZE;c++){
+  let col=[];
+  for(let r=7;r>=0;r--)if(gems[pos(r,c)])col.push(gems[pos(r,c)]);
+  while(col.length<8)col.push({g:rand(),s:null});
+  for(let r=7;r>=0;r--)gems[pos(r,c)]=col[7-r];
+ }
+ update();draw();
+ setTimeout(async()=>{
+  await clearMatches();endCheck();locked=false;
+ },200);
+}
+
+document.querySelectorAll(".tool").forEach(b=>{
+ b.addEventListener("click",()=>{
+  if(locked||finished)return;
+  tool=tool===b.dataset.tool?null:b.dataset.tool;
+  document.getElementById("message").textContent=
+   tool?"اختر المكان الذي تريد استخدام الأداة عليه":"اسحب الجواهر للتطابق";
+  update();
+ });
+});
+
+document.getElementById("restart").addEventListener("click",newGame);
+document.getElementById("next").addEventListener("click",newGame);
+newGame();
+</script>
+</body>
+</html>
