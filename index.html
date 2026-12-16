@@ -1,394 +1,123 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07182e">
 <title>لعنة الفراعنة</title>
 <style>
+:root{--gold:#f8cf70;--gold2:#8c501b;--navy:#061a33;--panel:#0b2b4d}
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:#ffe9ae;
- font-family:Tahoma,Arial,sans-serif;
- background:
- radial-gradient(ellipse at 50% 20%,#80602e 0%,transparent 55%),
- linear-gradient(180deg,#071b2a,#102d3c 55%,#080f18);
- overflow-x:hidden;touch-action:pan-y
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;
- background:
- repeating-linear-gradient(90deg,transparent 0 45px,#c49b4a 46px 48px,transparent 49px 95px),
- linear-gradient(180deg,transparent 60%,#c18b38 61%,transparent 62%);
-}
-.scene{max-width:520px;margin:auto;position:relative;padding:12px 12px 25px}
-header{text-align:center;padding:10px 0 14px}
-h1{margin:0;color:#ffdc86;font-size:29px;text-shadow:0 0 12px #f5ad35,2px 3px #542a0a}
-.subtitle{font-size:12px;color:#b8d7dc;margin-top:7px}
-.temple{
- height:85px;position:relative;margin-bottom:12px;
- border-bottom:4px solid #bd9148;
- background:
- linear-gradient(90deg,#172d38 5%,#9a733a 6%,#e0bd76 9%,#273b43 12%,transparent 13%,transparent 87%,#273b43 88%,#e0bd76 91%,#9a733a 94%,#172d38 95%);
-}
-.temple:before,.temple:after{
- content:"";position:absolute;bottom:0;width:24%;height:75%;
- border:5px solid #b78a45;border-bottom:0;
- background:repeating-linear-gradient(0deg,#34434a 0 12px,#987443 13px 16px);
-}
-.temple:before{left:3%}.temple:after{right:3%}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
-.stat{
- text-align:center;padding:9px 4px;border:2px solid #b58a43;
- border-radius:10px;background:linear-gradient(145deg,#19394a,#091b29);
- box-shadow:inset 0 0 12px #b68a3533
-}
-.stat small{display:block;font-size:11px;color:#b8d9d9}
-.stat strong{font-size:21px;color:#ffdf8b}
-.mission{
- display:flex;justify-content:space-around;align-items:center;
- background:#142f3d;border:1px solid #c19b58;border-radius:10px;
- padding:9px;margin-bottom:12px;font-size:13px
-}
-.board-shell{
- padding:7px;border-radius:17px;border:4px ridge #e5bd68;
- background:linear-gradient(135deg,#f1d18a,#80551e 35%,#e4bd69 65%,#684317);
- box-shadow:0 0 20px #e2ae4d66,0 8px 20px #0009
-}
-.board{
- display:grid;grid-template-columns:repeat(8,1fr);gap:3px;
- padding:5px;border-radius:10px;
- background:linear-gradient(145deg,#071c29,#183c4b);
- touch-action:none;user-select:none
-}
-.cell{
- aspect-ratio:1;min-width:0;position:relative;
- display:grid;place-items:center;border-radius:8px;
- background:linear-gradient(145deg,#284c58,#0b2635);
- border:1px solid #b18a473d;
- transition:transform .12s,filter .12s;
-}
-.cell.selected{outline:3px solid #fff2a0;z-index:3;transform:scale(1.08)}
-.gem{
- width:83%;height:83%;display:grid;place-items:center;
- font-size:clamp(22px,7vw,36px);
- filter:drop-shadow(0 3px 2px #000b);
- text-shadow:0 0 9px #fff8;
- pointer-events:none;transition:transform .12s
-}
-.cell.special:after{
- content:"✦";position:absolute;top:-3px;right:1px;
- color:#fff1a4;font-size:12px;text-shadow:0 0 7px gold
-}
-.cell.burst{animation:burst .35s ease forwards}
-@keyframes burst{
- 0%{transform:scale(1);opacity:1;filter:brightness(1)}
- 45%{transform:scale(1.35);opacity:.9;filter:brightness(3)}
- 100%{transform:scale(.2);opacity:0}
-}
-.cell.fall .gem{animation:fall .25s ease}
-@keyframes fall{from{transform:translateY(-25px);opacity:.2}to{transform:translateY(0);opacity:1}}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-.tool{
- border:2px solid #c49a51;border-radius:12px;
- background:linear-gradient(145deg,#244653,#0c202d);
- color:#ffe4a0;padding:9px 4px;text-align:center;
- cursor:pointer;min-width:0
-}
-.tool .ico{font-size:27px;display:block}
-.tool small{font-size:11px;display:block;margin-top:4px}
-.tool b{font-size:12px;color:#fff}
-.tool.active{background:#80602e;box-shadow:0 0 12px gold}
-.message{
- text-align:center;min-height:30px;color:#ffdf8c;
- font-size:14px;margin:8px 0
-}
-button{font-family:inherit}
-.controls{display:flex;gap:10px;justify-content:center}
-.controls button{
- border:1px solid #d7ae5b;border-radius:9px;
- background:linear-gradient(135deg,#a77a35,#63421c);
- color:#fff0c3;padding:10px 18px;font-size:14px
-}
-.overlay{
- display:none;position:fixed;inset:0;z-index:10;
- background:#000b;align-items:center;justify-content:center;padding:20px
-}
-.dialog{
- width:100%;max-width:330px;text-align:center;padding:25px;
- background:linear-gradient(145deg,#24414a,#101d29);
- border:3px ridge #d4ac60;border-radius:18px
-}
-.dialog h2{color:#ffdc86}
-.dialog button{padding:12px 25px;background:#a77a35;color:white;border:0;border-radius:9px}
-@media(min-width:500px){.scene{padding-top:20px}.board{gap:5px}}
+html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;color:#fff}
+body{min-height:100vh;padding:7px 8px 20px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 12%,#28709a 0,#123b59 35%,#07172b 78%);user-select:none}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background:repeating-linear-gradient(90deg,transparent 0 42px,#e6b75c33 43px 45px,transparent 46px 88px),linear-gradient(180deg,transparent 62%,#d69a3a55 63%,transparent 65%)}
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pillar{position:absolute;top:0;bottom:0;width:clamp(29px,8vw,76px);border:5px ridge #d4a44d;background:repeating-linear-gradient(0deg,#74451f 0 23px,#e0b85e 24px 29px,#9c682b 30px 37px);box-shadow:inset 0 0 16px #241204,0 0 20px #0009}
+.pillar:after{content:"𓂀 𓆣 𓇳 𓊖";position:absolute;inset:12px 2px;color:#ffe09a;font-size:20px;line-height:2.5;text-align:center;writing-mode:vertical-rl;text-shadow:0 1px 3px #3b1d08}
+.pillar.l{left:0}.pillar.r{right:0}
+.pyramid{position:absolute;top:12%;width:0;height:0;border-left:clamp(65px,16vw,145px) solid transparent;border-right:clamp(65px,16vw,145px) solid transparent;border-bottom:clamp(120px,25vw,220px) solid #bd8b4d;filter:drop-shadow(0 12px 12px #0009);opacity:.45}
+.pyramid.a{left:1%}.pyramid.b{right:0;top:17%;transform:scale(.75)}
+.torch{position:absolute;bottom:19%;font-size:clamp(28px,7vw,60px);filter:drop-shadow(0 0 18px #ff9a20);animation:fire .8s infinite alternate}
+.torch.l{left:2%}.torch.r{right:2%}
+@keyframes fire{to{transform:scale(1.1);filter:drop-shadow(0 0 25px #ffd04d)}}
+.wrap{width:min(100%,570px);margin:auto;position:relative}
+header{text-align:center;padding:3px 44px 7px;position:relative}
+.kicker{font-size:10px;color:#ffe7a8;letter-spacing:1px}
+h1{font-size:clamp(27px,7.5vw,42px);line-height:1.15;margin:2px 0;color:#ffe39a;-webkit-text-stroke:.5px #75400d;text-shadow:0 2px #8c4d12,0 4px #49270c,0 0 18px #ffb52d;white-space:nowrap}
+.sub{font-size:10px;color:#d4efff}
+.pause{position:absolute;left:0;top:4px;width:39px;height:39px;border:3px ridge var(--gold);border-radius:50%;background:radial-gradient(#1674b9,#061b38);color:#ffe39a;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:5px 0 7px}
+.stat{padding:5px 3px;text-align:center;border:2px ridge #e1b65a;border-radius:11px;background:linear-gradient(145deg,#17466d,#061a35);box-shadow:inset 0 0 12px #0008,0 3px 8px #0008}
+.stat small{display:block;color:#ffe4a0;font-size:10px}.stat b{font-size:clamp(19px,5vw,26px);color:#fff;text-shadow:0 2px 5px #000}
+.mission{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:8px;border:1px solid #d8a64c;border-radius:9px;background:linear-gradient(90deg,#071a34,#17466d,#071a34);font-size:11px;color:#ffe6a4}
+.mission strong{font-size:13px;color:white}
+.shell{padding:7px;border-radius:17px;background:linear-gradient(135deg,#fff0a2,#b47722 17%,#ffe18a 32%,#754012 48%,#ffdc75 68%,#8a4e18);box-shadow:0 8px 22px #000b,inset 0 0 0 2px #fff1b6}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:linear-gradient(145deg,#06152b,#12365b);border:2px solid #e8bb5c;touch-action:none}
+.cell{aspect-ratio:1;min-width:0;position:relative;display:grid;place-items:center;border-radius:6px;background:linear-gradient(145deg,#17466b,#071a32);box-shadow:inset 0 1px 4px #8de5ff33,inset 0 -2px 4px #000b;overflow:hidden}
+.cell:before{content:"";position:absolute;inset:2px;border:1px solid #8bc9e455;border-radius:4px;pointer-events:none}
+.gem{width:83%;height:83%;display:grid;place-items:center;font-size:clamp(18px,5.2vw,31px);line-height:1;filter:drop-shadow(0 3px 2px #000b);position:relative;pointer-events:none}
+.gem:after{content:"";position:absolute;inset:4% 17% 55%;border-radius:50%;background:linear-gradient(#ffffffc9,#ffffff00);transform:rotate(-25deg)}
+.g0{color:#ff4164;text-shadow:0 0 2px #fff,0 3px #870b2a,0 0 10px #ff294e}
+.g1{color:#3beaff;text-shadow:0 0 2px #fff,0 3px #07517e,0 0 10px #1abfff}
+.g2{color:#ffe34c;text-shadow:0 0 2px #fff,0 3px #8b5300,0 0 10px #ffae00}
+.g3{color:#db83ff;text-shadow:0 0 2px #fff,0 3px #56118a,0 0 10px #b32cff}
+.g4{color:#79ff69;text-shadow:0 0 2px #fff,0 3px #145d21,0 0 10px #35ff49}
+.g5{color:#ff9a36;text-shadow:0 0 2px #fff,0 3px #8e2800,0 0 10px #ff791b}
+.cell.selected{outline:3px solid #fff6a0;z-index:2;filter:brightness(1.45);transform:scale(.94)}
+.cell.burst{animation:burst .34s ease-out forwards}
+@keyframes burst{0%{transform:scale(1);opacity:1;filter:brightness(1)}45%{transform:scale(1.35);opacity:1;filter:brightness(2.7)}100%{transform:scale(.12) rotate(25deg);opacity:0}}
+.cell.special .gem{font-size:clamp(21px,6vw,35px);filter:drop-shadow(0 0 7px #ffda56)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}
+.tool{position:relative;min-width:0;border:2px ridge #eac15e;border-radius:12px;background:radial-gradient(circle at 50% 20%,#1765a0,#071b39 75%);padding:5px 2px 7px;min-height:68px;color:white;box-shadow:inset 0 0 12px #0009,0 4px 8px #0007}
+.tool .ico{display:block;font-size:clamp(23px,6vw,34px);line-height:1.1;filter:drop-shadow(0 2px 2px #000)}
+.tool b{display:block;color:#ffe08b;font-size:10px}.tool small{font-size:9px;color:#c6e8ff}
+.count{position:absolute;left:-4px;bottom:-5px;background:linear-gradient(#ff6870,#9f101e);border:2px solid #ffe4a1;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:bold;font-size:11px}
+.tool.active{border-color:#fff8b4;box-shadow:0 0 15px #ffd45c;transform:translateY(-2px)}
+.message{text-align:center;min-height:24px;color:#d6f7ff;font-size:11px;text-shadow:0 2px 4px #000;margin:5px}
+.actions{display:flex;gap:8px}.btn{flex:1;border:2px ridge #ffe4a0;border-radius:10px;padding:9px 5px;font-weight:bold;font-size:12px;color:#17213a;background:linear-gradient(#fff0a5,#d99a2d)}
+.btn.blue{background:linear-gradient(#a5efff,#2784b5);color:#061b32}
+.level{text-align:center;color:#ffe7a5;font-size:11px;margin-top:8px}
+.overlay{position:fixed;inset:0;background:#020916df;display:none;place-items:center;padding:18px;z-index:9}
+.dialog{width:min(340px,100%);background:linear-gradient(145deg,#16436a,#06172f);border:3px ridge #e9bd61;border-radius:18px;padding:20px;text-align:center;box-shadow:0 15px 50px #000}
+.dialog h2{color:#ffe08a;margin:0 0 8px}.dialog p{color:#e1f3ff;font-size:13px}
+@media(max-width:360px){body{padding:4px}.board{gap:2px;padding:3px}.shell{padding:5px}.tools{gap:4px}.tool{min-height:62px}}
 </style>
 </head>
 <body>
-<div class="scene">
-<header>
-<h1>𓂀 لعنة الفراعنة 𓂀</h1>
-<div class="subtitle">رحلة البحث عن كنوز الملوك</div>
-</header>
-<div class="temple"></div>
-<div class="stats">
- <div class="stat"><small>النقاط</small><strong id="score">0</strong></div>
- <div class="stat"><small>الهدف</small><strong id="target">1500</strong></div>
- <div class="stat"><small>الحركات</small><strong id="moves">25</strong></div>
-</div>
-<div class="mission">
- <span>💎 اجمع الكنوز</span>
- <span>⭐ حقق الهدف</span>
- <span>𓆣 المرحلة 1</span>
-</div>
-<div class="board-shell">
- <div class="board" id="board"></div>
-</div>
-<div class="message" id="message">اسحب جوهرة لتبديل مكانها</div>
+<div class="scene"><div class="pillar l"></div><div class="pillar r"></div><div class="pyramid a"></div><div class="pyramid b"></div><div class="torch l">🔥</div><div class="torch r">🔥</div></div>
+<main class="wrap">
+<header><button class="pause" id="pause" aria-label="إيقاف مؤقت">Ⅱ</button><div class="kicker">𓂀 مغامرة في أعماق المعبد 𓂀</div><h1>𓆣 لعنة الفراعنة 𓆣</h1><div class="sub">طابق الجواهر واكشف أسرار الكنز القديم</div></header>
+<section class="stats"><div class="stat"><small>النقاط</small><b id="score">0</b></div><div class="stat"><small>الخطوات المتبقية</small><b id="moves">30</b></div><div class="stat"><small>الهدف</small><b id="goal">1500</b></div></section>
+<div class="mission"><span>💎 اجمع جواهر المعبد</span><strong id="progress">0 / 1500</strong><span>المستوى 1</span></div>
+<div class="shell"><div class="board" id="board"></div></div>
 <div class="tools">
- <button class="tool" id="hammer"><span class="ico">🔨</span><b>المطرقة</b><small>تدمير جوهرة</small></button>
- <button class="tool" id="shuffle"><span class="ico">🌀</span><b>الخلط</b><small>تغيير الترتيب</small></button>
- <button class="tool" id="blast"><span class="ico">💥</span><b>الانفجار</b><small>تدمير منطقة</small></button>
+<button class="tool" data-tool="scarab"><span class="ico">🪲</span><b>الجعران</b><small>إزالة جوهرة</small><span class="count" id="count-scarab">3</span></button>
+<button class="tool" data-tool="ankh"><span class="ico">☥</span><b>مفتاح الحياة</b><small>صف كامل</small><span class="count" id="count-ankh">3</span></button>
+<button class="tool" data-tool="hammer"><span class="ico">🔨</span><b>مطرقة رع</b><small>منطقة 3×3</small><span class="count" id="count-hammer">3</span></button>
+<button class="tool" data-tool="eye"><span class="ico">𓂀</span><b>عين حورس</b><small>لون كامل</small><span class="count" id="count-eye">3</span></button>
 </div>
-<div class="controls">
-<button onclick="restart()">إعادة اللعبة ↻</button>
-<button onclick="showHelp()">طريقة اللعب ؟</button>
-</div>
-</div>
-<div class="overlay" id="overlay">
-<div class="dialog">
-<h2 id="dialogTitle">أحسنت!</h2>
-<p id="dialogText"></p>
-<button onclick="closeDialog()">متابعة</button>
-</div>
-</div>
+<div class="message" id="message">اسحب الجوهرة إلى جوهرة مجاورة لتكوين تطابق من 3 قطع أو أكثر</div>
+<div class="actions"><button class="btn blue" id="restart">إعادة المرحلة</button><button class="btn" id="shuffle">خلط الجواهر</button></div>
+<div class="level">المستوى 1　◆　لعنة المعبد القديم</div>
+</main>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="resultTitle">أحسنت!</h2><p id="resultText"></p><button class="btn" id="again">العب مرة أخرى</button></div></div>
 <script>
-const icons=["💎","🔷","🔶","❤️","🟢","🔮"];
-const N=8;
-let grid=[],score=0,moves=25,target=1500;
-let selected=-1,tool=null,locked=false;
-let special=[];
-const board=document.getElementById("board");
-const message=document.getElementById("message");
-const scoreEl=document.getElementById("score");
-const movesEl=document.getElementById("moves");
-
-function randomGem(){return Math.floor(Math.random()*icons.length)}
-function makeGrid(){
- grid=Array.from({length:N*N},()=>randomGem());
- for(let i=0;i<8;i++){
-  for(let j=0;j<N*N;j++){
-   if((j%N>=2&&grid[j]===grid[j-1]&&grid[j]===grid[j-2])||
-   (j>=N*2&&grid[j]===grid[j-N]&&grid[j]===grid[j-N*2]))grid[j]=randomGem();
-  }
- }
- special=Array(N*N).fill(0);
-}
-function render(){
- board.innerHTML="";
- grid.forEach((g,i)=>{
-  const c=document.createElement("div");
-  c.className="cell"+(selected===i?" selected":"")+(special[i]?" special":"");
-  c.dataset.i=i;
-  const gem=document.createElement("div");
-  gem.className="gem";
-  gem.textContent=icons[g];
-  c.appendChild(gem);
-  board.appendChild(c);
- });
- scoreEl.textContent=score;
- movesEl.textContent=moves;
-}
-function matches(){
- let found=new Set(),runs=[];
- for(let r=0;r<N;r++){
-  let start=0;
-  while(start<N){
-   let end=start+1;
-   while(end<N&&grid[r*N+end]===grid[r*N+start])end++;
-   if(grid[r*N+start]>=0&&end-start>=3){
-    let a=[];for(let c=start;c<end;c++)a.push(r*N+c);
-    runs.push(a);a.forEach(x=>found.add(x));
-   }
-   start=end;
-  }
- }
- for(let c=0;c<N;c++){
-  let start=0;
-  while(start<N){
-   let end=start+1;
-   while(end<N&&grid[end*N+c]===grid[start*N+c])end++;
-   if(grid[start*N+c]>=0&&end-start>=3){
-    let a=[];for(let r=start;r<end;r++)a.push(r*N+c);
-    runs.push(a);a.forEach(x=>found.add(x));
-   }
-   start=end;
-  }
- }
- return {found,runs};
-}
-function squareMatches(){
- let groups=[];
- for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++){
-  let a=[r*N+c,r*N+c+1,(r+1)*N+c,(r+1)*N+c+1];
-  if(a.every(i=>grid[i]===grid[a[0]]))groups.push(a);
- }
- return groups;
-}
-function swap(a,b){
- [grid[a],grid[b]]=[grid[b],grid[a]];
- [special[a],special[b]]=[special[b],special[a]];
-}
-function adjacent(a,b){return Math.abs(Math.floor(a/N)-Math.floor(b/N))+Math.abs(a%N-b%N)===1}
-function choose(a){
- if(locked||moves<=0)return;
- if(tool){
-  useTool(a);return;
- }
- if(selected===-1){selected=a;render();return}
- if(selected===a){selected=-1;render();return}
- if(!adjacent(selected,a)){selected=a;render();return}
- const old=selected;selected=-1;swap(old,a);
- if(matches().found.size||special[old]||special[a]){
-  moves--;render();resolve([old,a]);
- }else{
-  swap(old,a);render();message.textContent="هذه الحركة لا تصنع تطابقًا!";
- }
-}
-let pointerStart=null;
-board.addEventListener("pointerdown",e=>{
- const cell=e.target.closest(".cell");if(!cell||locked)return;
- pointerStart=Number(cell.dataset.i);
- selected=pointerStart;render();
-});
-board.addEventListener("pointerup",e=>{
- if(pointerStart===null)return;
- const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest(".cell");
- if(cell){
-  const end=Number(cell.dataset.i);
-  if(end!==pointerStart)choose(end);
- }
- pointerStart=null;
-});
-board.addEventListener("pointercancel",()=>{pointerStart=null});
-async function resolve(swapped=[]){
- if(locked)return;
- locked=true;
- let combo=0;
- while(true){
-  let sq=squareMatches();
-  let m=matches();
-  let found=new Set([...m.found]);
-  sq.forEach(a=>a.forEach(x=>found.add(x)));
-  if(!found.size)break;
-  combo++;
-  let create=[];
-  // مربع 2x2 ينتج قنبلة
-  sq.forEach(a=>create.push({at:a[0],type:2,remove:a}));
-  // أربع قطع خطية تنتج صاروخ
-  m.runs.forEach(a=>{
-   if(a.length>=5)create.push({at:a[2],type:3,remove:a});
-   else if(a.length===4)create.push({at:a[1],type:1,remove:a});
-  });
-  const keep=new Set(create.map(x=>x.at));
-  let expanded=new Set(found);
-  found.forEach(i=>{
-   if(special[i]){
-    if(special[i]===1){
-     let r=Math.floor(i/N),c=i%N;
-     for(let x=0;x<N;x++){expanded.add(r*N+x);expanded.add(x*N+c)}
-    }
-    if(special[i]===2){
-     let r=Math.floor(i/N),c=i%N;
-     for(let y=Math.max(0,r-1);y<=Math.min(N-1,r+1);y++)
-     for(let x=Math.max(0,c-1);x<=Math.min(N-1,c+1);x++)expanded.add(y*N+x);
-    }
-    if(special[i]===3)grid.forEach((g,k)=>{if(g===grid[i])expanded.add(k)});
-   }
-  });
-  let list=[...expanded].filter(i=>!keep.has(i));
-  list.forEach(i=>{
-   const cell=board.children[i];if(cell)cell.classList.add("burst");
-  });
-  score+=list.length*60*combo;
-  message.textContent=combo>1?"✨ سلسلة تطابقات! ×"+combo:"✨ تطابق رائع!";
-  await wait(300);
-  list.forEach(i=>{grid[i]=-1;special[i]=0});
-  create.forEach(x=>{grid[x.at]=icons.indexOf(icons[grid[x.at]])>=0?grid[x.at]:randomGem();special[x.at]=x.type});
-  // سقوط القطع
-  for(let c=0;c<N;c++){
-   let vals=[];
-   for(let r=N-1;r>=0;r--)if(grid[r*N+c]!==-1)vals.push([grid[r*N+c],special[r*N+c]]);
-   for(let r=N-1;r>=0;r--){
-    let v=vals[N-1-r];
-    if(v){grid[r*N+c]=v[0];special[r*N+c]=v[1]}
-    else{grid[r*N+c]=randomGem();special[r*N+c]=0}
-   }
-  }
-  render();
-  await wait(180);
- }
- locked=false;render();
- if(score>=target){dialog("انتصار!","لقد نجحت في كشف كنوز المعبد!");return}
- if(moves<=0){dialog("انتهت الحركات","نقاطك: "+score);return}
- message.textContent="أكمل رحلتك وابحث عن الكنوز!";
-}
-function wait(ms){return new Promise(r=>setTimeout(r,ms))}
-function dialog(t,d){
- document.getElementById("dialogTitle").textContent=t;
- document.getElementById("dialogText").textContent=d;
- document.getElementById("overlay").style.display="flex";
-}
-function closeDialog(){document.getElementById("overlay").style.display="none"}
-function useTool(i){
- if(tool==="hammer"){
-  grid[i]=-1;special[i]=0;score+=60;
-  tool=null;document.getElementById("hammer").classList.remove("active");
-  drop();render();resolve();
- }
- if(tool==="blast"){
-  let r=Math.floor(i/N),c=i%N;
-  for(let y=Math.max(0,r-1);y<=Math.min(N-1,r+1);y++)
-  for(let x=Math.max(0,c-1);x<=Math.min(N-1,c+1);x++){grid[y*N+x]=-1;special[y*N+x]=0}
-  score+=300;tool=null;document.getElementById("blast").classList.remove("active");
-  drop();render();resolve();
- }
-}
-function drop(){
- for(let c=0;c<N;c++){
-  let vals=[];
-  for(let r=N-1;r>=0;r--)if(grid[r*N+c]!==-1)vals.push([grid[r*N+c],special[r*N+c]]);
-  for(let r=N-1;r>=0;r--){
-   let v=vals[N-1-r];
-   if(v){grid[r*N+c]=v[0];special[r*N+c]=v[1]}
-   else{grid[r*N+c]=randomGem();special[r*N+c]=0}
-  }
- }
-}
-function activateTool(name){
- if(locked)return;
- tool=tool===name?null:name;
- document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
- if(tool)document.getElementById(tool).classList.add("active");
- message.textContent=tool?"اختر الجوهرة التي تريد استخدامها عليها":"اختر جوهرة واسحبها";
-}
-document.getElementById("hammer").onclick=()=>activateTool("hammer");
-document.getElementById("blast").onclick=()=>activateTool("blast");
-document.getElementById("shuffle").onclick=()=>{
- if(locked||moves<=0)return;
- grid.sort(()=>Math.random()-.5);moves--;render();
- message.textContent="تم خلط المجوهرات!";
-};
-function restart(){
- score=0;moves=25;selected=-1;tool=null;
- makeGrid();render();message.textContent="ابدأ مغامرتك!";
- document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
- closeDialog();
-}
-function showHelp(){
- dialog("طريقة اللعب","اسحب جوهرة بجانب جوهرة أخرى لتكوين 3 متشابهات أو أكثر. أربع قطع تصنع صاروخًا، ومربع 2×2 يصنع قنبلة، وخمس قطع تصنع جوهرة خارقة.");
-}
-makeGrid();render();
+(()=>{'use strict';
+const N=8,GOAL=1500,START=30,ICONS=['♦','⬥','⬡','💜','⬢','✹'];
+const $=id=>document.getElementById(id),board=$('board'),overlay=$('overlay');
+let grid=[],score=0,moves=START,selected=null,tool=null,busy=false,counts={scarab:3,ankh:3,hammer:3,eye:3},pointer=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),rand=()=>Math.floor(Math.random()*6),kind=v=>typeof v==='number'?v:v.t;
+function fresh(){grid=Array.from({length:N},()=>Array(N).fill(0));for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v;do{v=rand()}while((c>1&&grid[r][c-1]===v&&grid[r][c-2]===v)||(r>1&&grid[r-1][c]===v&&grid[r-2][c]===v));grid[r][c]=v}render()}
+function render(){board.innerHTML='';for(let r=0;r<N;r++)for(let c=0;c<N;c++){let cell=document.createElement('div');cell.className='cell'+(selected&&selected.r===r&&selected.c===c?' selected':'');cell.dataset.r=r;cell.dataset.c=c;let v=grid[r][c];if(v!==null){let gem=document.createElement('div');gem.className='gem g'+kind(v);gem.textContent=typeof v==='number'?ICONS[v]:v.icon;cell.appendChild(gem);if(typeof v!=='number')cell.classList.add('special')}board.appendChild(cell)}$('score').textContent=score;$('moves').textContent=moves;$('progress').textContent=Math.min(score,GOAL)+' / '+GOAL;for(let k in counts)$('count-'+k).textContent=counts[k];document.querySelectorAll('.tool').forEach(e=>e.classList.toggle('active',e.dataset.tool===tool))}
+function matches(){let set=new Set(),runs=[];for(let r=0;r<N;r++){let c=0;while(c<N){let v=grid[r][c],e=c+1;while(v!==null&&e<N&&grid[r][e]!==null&&kind(grid[r][e])===kind(v))e++;if(v!==null&&e-c>=3){let a=[];for(let x=c;x<e;x++){set.add(r+','+x);a.push([r,x])}runs.push(a)}c=e}}for(let c=0;c<N;c++){let r=0;while(r<N){let v=grid[r][c],e=r+1;while(v!==null&&e<N&&grid[e][c]!==null&&kind(grid[e][c])===kind(v))e++;if(v!==null&&e-r>=3){let a=[];for(let y=r;y<e;y++){set.add(y+','+c);a.push([y,c])}runs.push(a)}r=e}}return {cells:[...set].map(s=>s.split(',').map(Number)),runs}}
+function squares(){let out=[];for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++){let a=[[r,c],[r,c+1],[r+1,c],[r+1,c+1]],v=grid[r][c];if(v!==null&&a.every(([y,x])=>grid[y][x]!==null&&kind(grid[y][x])===kind(v)))out.push(a)}return out}
+function adjacent(a,b){return Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1}
+function swap(a,b){[grid[a.r][a.c],grid[b.r][b.c]]=[grid[b.r][b.c],grid[a.r][a.c]]}
+function refill(){for(let c=0;c<N;c++){let vals=[];for(let r=N-1;r>=0;r--)if(grid[r][c]!==null)vals.push(grid[r][c]);for(let r=N-1;r>=0;r--)grid[r][c]=vals[N-1-r]??rand()}}
+async function resolve(){let chain=0;while(true){let m=matches(),sq=squares(),all=new Map();m.cells.forEach(([r,c])=>all.set(r+','+c,[r,c]));sq.forEach(a=>a.forEach(([r,c])=>all.set(r+','+c,[r,c])));if(!all.size)break;chain++;let cells=[...all.values()],specials=[];
+sq.forEach(a=>specials.push({at:a[0],v:{t:rand(),icon:'☥',power:'area'}}));
+m.runs.forEach(a=>{if(a.length>=5)specials.push({at:a[Math.floor(a.length/2)],v:{t:rand(),icon:'𓂀',power:'color'}});else if(a.length===4)specials.push({at:a[1],v:{t:rand(),icon:'🪲',power:'line'}})});
+let keep=new Set(specials.map(s=>s.at.join(','))),remove=new Set(cells.filter(([r,c])=>!keep.has(r+','+c)).map(([r,c])=>r+','+c));
+for(let [r,c] of remove){let el=board.children[r*N+c];if(el)el.classList.add('burst')}
+score+=remove.size*60*chain;$('message').textContent=chain>1?'✨ سلسلة تطابقات ×'+chain:'✨ تطابق رائع!';await wait(340);
+for(let s of specials)grid[s.at[0]][s.at[1]]=s.v;
+for(let key of remove){let [r,c]=key.split(',').map(Number);grid[r][c]=null}
+render();await wait(70);refill();render();await wait(170)}
+selected=null;render();if(score>=GOAL)end(true);else if(moves<=0)end(false)}
+async function activatePower(r,c){let v=grid[r][c];if(typeof v==='number'||!v.power)return false;grid[r][c]=null;if(v.power==='color'){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(grid[y][x]!==null&&kind(grid[y][x])===v.t)grid[y][x]=null}else if(v.power==='line'){for(let x=0;x<N;x++)grid[r][x]=null;for(let y=0;y<N;y++)grid[y][c]=null}else{for(let y=Math.max(0,r-1);y<=Math.min(N-1,r+1);y++)for(let x=Math.max(0,c-1);x<=Math.min(N-1,c+1);x++)grid[y][x]=null}score+=150;return true}
+async function move(a,b){if(busy||!adjacent(a,b))return;busy=true;swap(a,b);let valid=matches().cells.length>0||typeof grid[b.r][b.c]!=='number';if(!valid){swap(a,b);$('message').textContent='الحركة دي مش هتكوّن تطابق؛ جرّب حركة تانية';render();busy=false;return}moves--;await activatePower(b.r,b.c);render();await resolve();busy=false}
+function end(win){$('resultTitle').textContent=win?'🏆 انتصرت على اللعنة!':'انتهت الخطوات';$('resultText').textContent=win?'جمعت طاقة المعبد وفتحت بوابة الكنز!':'حاول مرة أخرى واجمع نقاطًا أكثر.';overlay.style.display='grid'}
+function reset(){score=0;moves=START;selected=null;tool=null;busy=false;counts={scarab:3,ankh:3,hammer:3,eye:3};overlay.style.display='none';$('message').textContent='اسحب الجوهرة إلى جوهرة مجاورة لتكوين تطابق من 3 قطع أو أكثر';fresh()}
+function coords(el){let cell=el?.closest('.cell');return cell?{r:+cell.dataset.r,c:+cell.dataset.c}:null}
+board.addEventListener('pointerdown',e=>{let p=coords(e.target);if(!p||busy)return;pointer={...p,x:e.clientX,y:e.clientY};try{board.setPointerCapture(e.pointerId)}catch{}});
+board.addEventListener('pointerup',async e=>{if(!pointer||busy)return;let s=pointer;pointer=null;let dx=e.clientX-s.x,dy=e.clientY-s.y;if(Math.max(Math.abs(dx),Math.abs(dy))>12){let b={r:s.r+(Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0),c:s.c+(Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0)};if(b.r>=0&&b.r<N&&b.c>=0&&b.c<N){if(tool)useTool(b);else await move(s,b)}return}let d=coords(document.elementFromPoint(e.clientX,e.clientY));if(!d)return;if(tool){useTool(d);return}if(!selected){selected=d;render()}else{let a=selected;selected=null;render();if(d.r!==a.r||d.c!==a.c)await move(a,d)}});
+function useTool(p){if(busy||!tool||counts[tool]<=0)return;let k=tool,v=grid[p.r][p.c];if(v===null)return;busy=true;tool=null;counts[k]--;if(k==='scarab')grid[p.r][p.c]=null;else if(k==='ankh')for(let c=0;c<N;c++)grid[p.r][c]=null;else if(k==='hammer')for(let r=Math.max(0,p.r-1);r<=Math.min(N-1,p.r+1);r++)for(let c=Math.max(0,p.c-1);c<=Math.min(N-1,p.c+1);c++)grid[r][c]=null;else{let t=kind(v);for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]!==null&&kind(grid[r][c])===t)grid[r][c]=null}moves--;score+=100;render();setTimeout(async()=>{refill();render();await resolve();busy=false;if(moves<=0&&score<GOAL)end(false)},180)}
+document.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{if(busy)return;let k=el.dataset.tool;if(counts[k]<=0){$('message').textContent='انتهت شحنات الأداة';return}tool=tool===k?null:k;$('message').textContent=tool?'اختار موضع استخدام الأداة':'اسحب الجواهر لتطابقها';render()});
+$('restart').onclick=reset;$('again').onclick=reset;
+$('shuffle').onclick=()=>{if(busy)return;for(let r=0;r<N;r++)for(let c=0;c<N;c++)grid[r][c]=rand();let guard=0;while(matches().cells.length&&guard++<100)for(let [r,c] of matches().cells)grid[r][c]=rand();moves--;render();$('message').textContent='تم خلط الجواهر';if(moves<=0)end(false)};
+$('pause').onclick=()=>{if(busy)return;overlay.style.display='grid';$('resultTitle').textContent='استراحة المحارب';$('resultText').textContent='اللعبة متوقفة مؤقتًا.';$('again').textContent='متابعة';$('again').onclick=()=>{overlay.style.display='none';$('again').textContent='العب مرة أخرى';$('again').onclick=reset}};
+fresh();
+})();
 </script>
 </body>
 </html>
