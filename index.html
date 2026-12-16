@@ -3,121 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07182e">
+<meta name="theme-color" content="#07182a">
 <title>لعنة الفراعنة</title>
 <style>
-:root{--gold:#f8cf70;--gold2:#8c501b;--navy:#061a33;--panel:#0b2b4d}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;color:#fff}
-body{min-height:100vh;padding:7px 8px 20px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 12%,#28709a 0,#123b59 35%,#07172b 78%);user-select:none}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background:repeating-linear-gradient(90deg,transparent 0 42px,#e6b75c33 43px 45px,transparent 46px 88px),linear-gradient(180deg,transparent 62%,#d69a3a55 63%,transparent 65%)}
-.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.pillar{position:absolute;top:0;bottom:0;width:clamp(29px,8vw,76px);border:5px ridge #d4a44d;background:repeating-linear-gradient(0deg,#74451f 0 23px,#e0b85e 24px 29px,#9c682b 30px 37px);box-shadow:inset 0 0 16px #241204,0 0 20px #0009}
-.pillar:after{content:"𓂀 𓆣 𓇳 𓊖";position:absolute;inset:12px 2px;color:#ffe09a;font-size:20px;line-height:2.5;text-align:center;writing-mode:vertical-rl;text-shadow:0 1px 3px #3b1d08}
-.pillar.l{left:0}.pillar.r{right:0}
-.pyramid{position:absolute;top:12%;width:0;height:0;border-left:clamp(65px,16vw,145px) solid transparent;border-right:clamp(65px,16vw,145px) solid transparent;border-bottom:clamp(120px,25vw,220px) solid #bd8b4d;filter:drop-shadow(0 12px 12px #0009);opacity:.45}
-.pyramid.a{left:1%}.pyramid.b{right:0;top:17%;transform:scale(.75)}
-.torch{position:absolute;bottom:19%;font-size:clamp(28px,7vw,60px);filter:drop-shadow(0 0 18px #ff9a20);animation:fire .8s infinite alternate}
-.torch.l{left:2%}.torch.r{right:2%}
-@keyframes fire{to{transform:scale(1.1);filter:drop-shadow(0 0 25px #ffd04d)}}
-.wrap{width:min(100%,570px);margin:auto;position:relative}
-header{text-align:center;padding:3px 44px 7px;position:relative}
-.kicker{font-size:10px;color:#ffe7a8;letter-spacing:1px}
-h1{font-size:clamp(27px,7.5vw,42px);line-height:1.15;margin:2px 0;color:#ffe39a;-webkit-text-stroke:.5px #75400d;text-shadow:0 2px #8c4d12,0 4px #49270c,0 0 18px #ffb52d;white-space:nowrap}
-.sub{font-size:10px;color:#d4efff}
-.pause{position:absolute;left:0;top:4px;width:39px;height:39px;border:3px ridge var(--gold);border-radius:50%;background:radial-gradient(#1674b9,#061b38);color:#ffe39a;font-size:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:5px 0 7px}
-.stat{padding:5px 3px;text-align:center;border:2px ridge #e1b65a;border-radius:11px;background:linear-gradient(145deg,#17466d,#061a35);box-shadow:inset 0 0 12px #0008,0 3px 8px #0008}
-.stat small{display:block;color:#ffe4a0;font-size:10px}.stat b{font-size:clamp(19px,5vw,26px);color:#fff;text-shadow:0 2px 5px #000}
-.mission{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:8px;border:1px solid #d8a64c;border-radius:9px;background:linear-gradient(90deg,#071a34,#17466d,#071a34);font-size:11px;color:#ffe6a4}
-.mission strong{font-size:13px;color:white}
-.shell{padding:7px;border-radius:17px;background:linear-gradient(135deg,#fff0a2,#b47722 17%,#ffe18a 32%,#754012 48%,#ffdc75 68%,#8a4e18);box-shadow:0 8px 22px #000b,inset 0 0 0 2px #fff1b6}
-.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:5px;border-radius:10px;background:linear-gradient(145deg,#06152b,#12365b);border:2px solid #e8bb5c;touch-action:none}
-.cell{aspect-ratio:1;min-width:0;position:relative;display:grid;place-items:center;border-radius:6px;background:linear-gradient(145deg,#17466b,#071a32);box-shadow:inset 0 1px 4px #8de5ff33,inset 0 -2px 4px #000b;overflow:hidden}
-.cell:before{content:"";position:absolute;inset:2px;border:1px solid #8bc9e455;border-radius:4px;pointer-events:none}
-.gem{width:83%;height:83%;display:grid;place-items:center;font-size:clamp(18px,5.2vw,31px);line-height:1;filter:drop-shadow(0 3px 2px #000b);position:relative;pointer-events:none}
-.gem:after{content:"";position:absolute;inset:4% 17% 55%;border-radius:50%;background:linear-gradient(#ffffffc9,#ffffff00);transform:rotate(-25deg)}
-.g0{color:#ff4164;text-shadow:0 0 2px #fff,0 3px #870b2a,0 0 10px #ff294e}
-.g1{color:#3beaff;text-shadow:0 0 2px #fff,0 3px #07517e,0 0 10px #1abfff}
-.g2{color:#ffe34c;text-shadow:0 0 2px #fff,0 3px #8b5300,0 0 10px #ffae00}
-.g3{color:#db83ff;text-shadow:0 0 2px #fff,0 3px #56118a,0 0 10px #b32cff}
-.g4{color:#79ff69;text-shadow:0 0 2px #fff,0 3px #145d21,0 0 10px #35ff49}
-.g5{color:#ff9a36;text-shadow:0 0 2px #fff,0 3px #8e2800,0 0 10px #ff791b}
-.cell.selected{outline:3px solid #fff6a0;z-index:2;filter:brightness(1.45);transform:scale(.94)}
-.cell.burst{animation:burst .34s ease-out forwards}
-@keyframes burst{0%{transform:scale(1);opacity:1;filter:brightness(1)}45%{transform:scale(1.35);opacity:1;filter:brightness(2.7)}100%{transform:scale(.12) rotate(25deg);opacity:0}}
-.cell.special .gem{font-size:clamp(21px,6vw,35px);filter:drop-shadow(0 0 7px #ffda56)}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}
-.tool{position:relative;min-width:0;border:2px ridge #eac15e;border-radius:12px;background:radial-gradient(circle at 50% 20%,#1765a0,#071b39 75%);padding:5px 2px 7px;min-height:68px;color:white;box-shadow:inset 0 0 12px #0009,0 4px 8px #0007}
-.tool .ico{display:block;font-size:clamp(23px,6vw,34px);line-height:1.1;filter:drop-shadow(0 2px 2px #000)}
-.tool b{display:block;color:#ffe08b;font-size:10px}.tool small{font-size:9px;color:#c6e8ff}
-.count{position:absolute;left:-4px;bottom:-5px;background:linear-gradient(#ff6870,#9f101e);border:2px solid #ffe4a1;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:bold;font-size:11px}
-.tool.active{border-color:#fff8b4;box-shadow:0 0 15px #ffd45c;transform:translateY(-2px)}
-.message{text-align:center;min-height:24px;color:#d6f7ff;font-size:11px;text-shadow:0 2px 4px #000;margin:5px}
-.actions{display:flex;gap:8px}.btn{flex:1;border:2px ridge #ffe4a0;border-radius:10px;padding:9px 5px;font-weight:bold;font-size:12px;color:#17213a;background:linear-gradient(#fff0a5,#d99a2d)}
-.btn.blue{background:linear-gradient(#a5efff,#2784b5);color:#061b32}
-.level{text-align:center;color:#ffe7a5;font-size:11px;margin-top:8px}
-.overlay{position:fixed;inset:0;background:#020916df;display:none;place-items:center;padding:18px;z-index:9}
-.dialog{width:min(340px,100%);background:linear-gradient(145deg,#16436a,#06172f);border:3px ridge #e9bd61;border-radius:18px;padding:20px;text-align:center;box-shadow:0 15px 50px #000}
-.dialog h2{color:#ffe08a;margin:0 0 8px}.dialog p{color:#e1f3ff;font-size:13px}
-@media(max-width:360px){body{padding:4px}.board{gap:2px;padding:3px}.shell{padding:5px}.tools{gap:4px}.tool{min-height:62px}}
+:root{--gold:#f5d27b;--gold2:#9b6427;--ink:#061526;--blue:#0b2b45;--cell:clamp(36px,10.3vw,54px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#061321;color:#fff;font-family:Tahoma,Arial,sans-serif;overscroll-behavior:none}
+body{min-height:100svh;display:flex;justify-content:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#23425a 0,#102b42 38%,#061321 78%)}
+.game{width:min(100%,520px);min-height:100svh;position:relative;isolation:isolate;padding:12px 10px 18px;overflow:hidden;background:linear-gradient(180deg,rgba(3,15,27,.35),rgba(3,12,22,.88)),radial-gradient(ellipse at 50% 45%,#35536a 0,#112d45 54%,#071727 100%)}
+.temple{position:absolute;inset:0;z-index:-2;opacity:.62;pointer-events:none;background:
+linear-gradient(90deg,transparent 0 7%,rgba(216,170,83,.13) 7.5% 9%,transparent 9.5% 17%,rgba(216,170,83,.12) 17.5% 20%,transparent 20.5% 79.5%,rgba(216,170,83,.12) 80% 82.5%,transparent 83% 90.5%,rgba(216,170,83,.13) 91% 93%,transparent 93.5%),
+repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,219,142,.07) 23px 24px,transparent 25px 45px),
+radial-gradient(ellipse at 50% 18%,rgba(255,206,114,.23),transparent 38%)}
+.temple:before{content:"𓂀";position:absolute;top:90px;left:50%;transform:translateX(-50%);font-size:clamp(150px,42vw,220px);color:rgba(239,194,108,.07);text-shadow:0 0 45px rgba(255,204,116,.15)}
+.temple:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(0deg,rgba(3,11,19,.85),transparent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+.brand{flex:1;text-align:center;color:#ffe3a0;font-weight:900;font-size:clamp(20px,6vw,29px);letter-spacing:.3px;text-shadow:0 2px 0 #70451e,0 0 15px #e8ad4c}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#c9a66a;margin-top:2px}
+.level{border:1px solid #c69b52;background:linear-gradient(#1b3a52,#081c2e);border-radius:12px;padding:7px 10px;box-shadow:inset 0 0 0 2px #182e3b,0 3px 10px #0008;text-align:center;min-width:62px}
+.level b{display:block;color:#ffdc8c;font-size:18px}.level span{font-size:9px;color:#c5b28f}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 2px 12px}
+.stat{border:1px solid #b58b4d;border-radius:12px;padding:7px 10px;background:linear-gradient(180deg,rgba(24,56,76,.96),rgba(7,24,39,.98));box-shadow:inset 0 0 0 2px rgba(255,220,150,.08),0 4px 12px #0007;display:flex;align-items:center;justify-content:space-between}
+.stat span{font-size:11px;color:#d7c29c}.stat strong{font-size:20px;color:#ffe5a2;text-shadow:0 2px #69431e}
+.progress{height:5px;background:#091725;border:1px solid #876238;border-radius:9px;margin:0 4px 11px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c17a25,#ffe9a3);transition:width .3s}
+.board-frame{position:relative;padding:9px;border-radius:18px;background:linear-gradient(135deg,#ffe8a2,#986027 18%,#f6d27c 35%,#74461f 54%,#e9bf6d 73%,#815326);box-shadow:0 8px 20px #0009,inset 0 0 0 2px #ffe7a2,inset 0 0 0 5px #8b5a29}
+.board-frame:before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,241,194,.65);border-radius:14px;pointer-events:none}
+.board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:5px;border-radius:11px;background:linear-gradient(145deg,#071a2b,#0c3049);box-shadow:inset 0 0 18px #000b;touch-action:none;user-select:none}
+.tile{aspect-ratio:1;min-width:0;position:relative;border-radius:9px;background:linear-gradient(145deg,rgba(63,103,126,.46),rgba(5,22,37,.75));border:1px solid rgba(207,177,119,.18);display:grid;place-items:center;transition:transform .12s,filter .12s;overflow:visible}
+.tile.selected{outline:2px solid #fff0b2;filter:brightness(1.35);z-index:2}
+.gem{width:83%;height:83%;position:relative;filter:drop-shadow(0 3px 2px #000b);transition:transform .12s}
+.gem svg{width:100%;height:100%;overflow:visible}
+.tile.drag-source .gem{opacity:.22}
+.drag-ghost{position:fixed;z-index:30;pointer-events:none;width:var(--cell);height:var(--cell);transform:translate(-50%,-50%);filter:drop-shadow(0 7px 5px #000b)}
+.tile.pop{animation:pop .34s ease-out forwards}
+.tile.fall{animation:fall .22s ease-in}
+.tile.special .gem{filter:drop-shadow(0 0 5px #ffe69a) drop-shadow(0 3px 2px #000)}
+@keyframes pop{0%{transform:scale(1);opacity:1}55%{transform:scale(1.28);filter:brightness(2)}100%{transform:scale(.2);opacity:0}}
+@keyframes fall{from{transform:translateY(-16px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.spark{position:fixed;z-index:25;width:6px;height:6px;border-radius:50%;background:#ffe7a1;box-shadow:0 0 10px 4px #ffc75d;pointer-events:none;animation:spark .5s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+.boosters{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 3px 0}
+.boost{border:1px solid #c79a52;border-radius:13px;min-height:62px;background:linear-gradient(155deg,#23465a,#0a2033 70%);box-shadow:inset 0 0 0 2px #ffffff0b,0 4px 10px #0008;color:#ffe6aa;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:inherit;touch-action:manipulation}
+.boost:active{transform:scale(.97)}.boost .ico{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe9aa,#a76b29);color:#42280f;font-size:21px;box-shadow:inset 0 1px 3px #fff9,0 2px 4px #0008}
+.boost b{display:block;font-size:11px}.boost small{display:block;color:#d2bd96;font-size:9px;margin-top:3px}
+.hint{text-align:center;color:#c6b38e;font-size:10px;margin:11px 0 0;min-height:16px}
+.modal{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:#020a12c9;backdrop-filter:blur(5px)}
+.modal.show{display:flex}.panel{width:100%;max-width:330px;text-align:center;padding:25px 18px;border:2px solid #d9b66e;border-radius:19px;background:linear-gradient(145deg,#1b3d52,#071a2c);box-shadow:0 0 0 4px #593d20,0 15px 40px #000b}
+.panel h2{margin:0 0 8px;color:#ffe1a0;font-size:25px}.panel p{color:#e1d2b4;font-size:13px;line-height:1.7}
+.action{border:1px solid #ffe4a1;border-radius:11px;padding:11px 24px;margin-top:8px;background:linear-gradient(#f8dc91,#ad712e);color:#34200c;font-weight:900;font-size:14px}
+@media(min-width:480px){:root{--cell:48px}.game{padding-top:18px}.board{gap:4px}.board-frame{padding:11px}}
 </style>
 </head>
 <body>
-<div class="scene"><div class="pillar l"></div><div class="pillar r"></div><div class="pyramid a"></div><div class="pyramid b"></div><div class="torch l">🔥</div><div class="torch r">🔥</div></div>
-<main class="wrap">
-<header><button class="pause" id="pause" aria-label="إيقاف مؤقت">Ⅱ</button><div class="kicker">𓂀 مغامرة في أعماق المعبد 𓂀</div><h1>𓆣 لعنة الفراعنة 𓆣</h1><div class="sub">طابق الجواهر واكشف أسرار الكنز القديم</div></header>
-<section class="stats"><div class="stat"><small>النقاط</small><b id="score">0</b></div><div class="stat"><small>الخطوات المتبقية</small><b id="moves">30</b></div><div class="stat"><small>الهدف</small><b id="goal">1500</b></div></section>
-<div class="mission"><span>💎 اجمع جواهر المعبد</span><strong id="progress">0 / 1500</strong><span>المستوى 1</span></div>
-<div class="shell"><div class="board" id="board"></div></div>
-<div class="tools">
-<button class="tool" data-tool="scarab"><span class="ico">🪲</span><b>الجعران</b><small>إزالة جوهرة</small><span class="count" id="count-scarab">3</span></button>
-<button class="tool" data-tool="ankh"><span class="ico">☥</span><b>مفتاح الحياة</b><small>صف كامل</small><span class="count" id="count-ankh">3</span></button>
-<button class="tool" data-tool="hammer"><span class="ico">🔨</span><b>مطرقة رع</b><small>منطقة 3×3</small><span class="count" id="count-hammer">3</span></button>
-<button class="tool" data-tool="eye"><span class="ico">𓂀</span><b>عين حورس</b><small>لون كامل</small><span class="count" id="count-eye">3</span></button>
-</div>
-<div class="message" id="message">اسحب الجوهرة إلى جوهرة مجاورة لتكوين تطابق من 3 قطع أو أكثر</div>
-<div class="actions"><button class="btn blue" id="restart">إعادة المرحلة</button><button class="btn" id="shuffle">خلط الجواهر</button></div>
-<div class="level">المستوى 1　◆　لعنة المعبد القديم</div>
+<main class="game">
+<div class="temple"></div>
+<header class="top">
+ <div class="level"><b id="level">01</b><span>المرحلة</span></div>
+ <div class="brand">لعنة الفراعنة<small>SECRETS OF THE ANCIENTS</small></div>
+ <div class="level"><b>𓂀</b><span>كنز الملك</span></div>
+</header>
+<section class="stats">
+ <div class="stat"><span>الهدف · اجمع الجواهر</span><strong id="goal">20</strong></div>
+ <div class="stat"><span>الحركات المتبقية</span><strong id="moves">25</strong></div>
+</section>
+<div class="progress"><i id="progress"></i></div>
+<section class="board-frame"><div class="board" id="board" aria-label="لوحة اللعب"></div></section>
+<section class="boosters">
+ <button class="boost" data-boost="hammer"><span class="ico">⚒</span><span><b>مطرقة الملك</b><small>اكسر جوهرة</small></span></button>
+ <button class="boost" data-boost="row"><span class="ico">✦</span><span><b>شعاع رع</b><small>امسح صفًا</small></span></button>
+ <button class="boost" data-boost="shuffle"><span class="ico">𓆣</span><span><b>قوة أنوبيس</b><small>إعادة الترتيب</small></span></button>
+</section>
+<div class="hint" id="hint">اسحب جوهرة نحو جوهرة مجاورة لتكوين تطابق</div>
+<div class="modal" id="modal"><div class="panel"><h2 id="modalTitle">أحسنت!</h2><p id="modalText"></p><button class="action" id="modalBtn">تابع اللعب</button></div></div>
 </main>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="resultTitle">أحسنت!</h2><p id="resultText"></p><button class="btn" id="again">العب مرة أخرى</button></div></div>
 <script>
-(()=>{'use strict';
-const N=8,GOAL=1500,START=30,ICONS=['♦','⬥','⬡','💜','⬢','✹'];
-const $=id=>document.getElementById(id),board=$('board'),overlay=$('overlay');
-let grid=[],score=0,moves=START,selected=null,tool=null,busy=false,counts={scarab:3,ankh:3,hammer:3,eye:3},pointer=null;
-const wait=ms=>new Promise(r=>setTimeout(r,ms)),rand=()=>Math.floor(Math.random()*6),kind=v=>typeof v==='number'?v:v.t;
-function fresh(){grid=Array.from({length:N},()=>Array(N).fill(0));for(let r=0;r<N;r++)for(let c=0;c<N;c++){let v;do{v=rand()}while((c>1&&grid[r][c-1]===v&&grid[r][c-2]===v)||(r>1&&grid[r-1][c]===v&&grid[r-2][c]===v));grid[r][c]=v}render()}
-function render(){board.innerHTML='';for(let r=0;r<N;r++)for(let c=0;c<N;c++){let cell=document.createElement('div');cell.className='cell'+(selected&&selected.r===r&&selected.c===c?' selected':'');cell.dataset.r=r;cell.dataset.c=c;let v=grid[r][c];if(v!==null){let gem=document.createElement('div');gem.className='gem g'+kind(v);gem.textContent=typeof v==='number'?ICONS[v]:v.icon;cell.appendChild(gem);if(typeof v!=='number')cell.classList.add('special')}board.appendChild(cell)}$('score').textContent=score;$('moves').textContent=moves;$('progress').textContent=Math.min(score,GOAL)+' / '+GOAL;for(let k in counts)$('count-'+k).textContent=counts[k];document.querySelectorAll('.tool').forEach(e=>e.classList.toggle('active',e.dataset.tool===tool))}
-function matches(){let set=new Set(),runs=[];for(let r=0;r<N;r++){let c=0;while(c<N){let v=grid[r][c],e=c+1;while(v!==null&&e<N&&grid[r][e]!==null&&kind(grid[r][e])===kind(v))e++;if(v!==null&&e-c>=3){let a=[];for(let x=c;x<e;x++){set.add(r+','+x);a.push([r,x])}runs.push(a)}c=e}}for(let c=0;c<N;c++){let r=0;while(r<N){let v=grid[r][c],e=r+1;while(v!==null&&e<N&&grid[e][c]!==null&&kind(grid[e][c])===kind(v))e++;if(v!==null&&e-r>=3){let a=[];for(let y=r;y<e;y++){set.add(y+','+c);a.push([y,c])}runs.push(a)}r=e}}return {cells:[...set].map(s=>s.split(',').map(Number)),runs}}
-function squares(){let out=[];for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++){let a=[[r,c],[r,c+1],[r+1,c],[r+1,c+1]],v=grid[r][c];if(v!==null&&a.every(([y,x])=>grid[y][x]!==null&&kind(grid[y][x])===kind(v)))out.push(a)}return out}
-function adjacent(a,b){return Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1}
-function swap(a,b){[grid[a.r][a.c],grid[b.r][b.c]]=[grid[b.r][b.c],grid[a.r][a.c]]}
-function refill(){for(let c=0;c<N;c++){let vals=[];for(let r=N-1;r>=0;r--)if(grid[r][c]!==null)vals.push(grid[r][c]);for(let r=N-1;r>=0;r--)grid[r][c]=vals[N-1-r]??rand()}}
-async function resolve(){let chain=0;while(true){let m=matches(),sq=squares(),all=new Map();m.cells.forEach(([r,c])=>all.set(r+','+c,[r,c]));sq.forEach(a=>a.forEach(([r,c])=>all.set(r+','+c,[r,c])));if(!all.size)break;chain++;let cells=[...all.values()],specials=[];
-sq.forEach(a=>specials.push({at:a[0],v:{t:rand(),icon:'☥',power:'area'}}));
-m.runs.forEach(a=>{if(a.length>=5)specials.push({at:a[Math.floor(a.length/2)],v:{t:rand(),icon:'𓂀',power:'color'}});else if(a.length===4)specials.push({at:a[1],v:{t:rand(),icon:'🪲',power:'line'}})});
-let keep=new Set(specials.map(s=>s.at.join(','))),remove=new Set(cells.filter(([r,c])=>!keep.has(r+','+c)).map(([r,c])=>r+','+c));
-for(let [r,c] of remove){let el=board.children[r*N+c];if(el)el.classList.add('burst')}
-score+=remove.size*60*chain;$('message').textContent=chain>1?'✨ سلسلة تطابقات ×'+chain:'✨ تطابق رائع!';await wait(340);
-for(let s of specials)grid[s.at[0]][s.at[1]]=s.v;
-for(let key of remove){let [r,c]=key.split(',').map(Number);grid[r][c]=null}
-render();await wait(70);refill();render();await wait(170)}
-selected=null;render();if(score>=GOAL)end(true);else if(moves<=0)end(false)}
-async function activatePower(r,c){let v=grid[r][c];if(typeof v==='number'||!v.power)return false;grid[r][c]=null;if(v.power==='color'){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(grid[y][x]!==null&&kind(grid[y][x])===v.t)grid[y][x]=null}else if(v.power==='line'){for(let x=0;x<N;x++)grid[r][x]=null;for(let y=0;y<N;y++)grid[y][c]=null}else{for(let y=Math.max(0,r-1);y<=Math.min(N-1,r+1);y++)for(let x=Math.max(0,c-1);x<=Math.min(N-1,c+1);x++)grid[y][x]=null}score+=150;return true}
-async function move(a,b){if(busy||!adjacent(a,b))return;busy=true;swap(a,b);let valid=matches().cells.length>0||typeof grid[b.r][b.c]!=='number';if(!valid){swap(a,b);$('message').textContent='الحركة دي مش هتكوّن تطابق؛ جرّب حركة تانية';render();busy=false;return}moves--;await activatePower(b.r,b.c);render();await resolve();busy=false}
-function end(win){$('resultTitle').textContent=win?'🏆 انتصرت على اللعنة!':'انتهت الخطوات';$('resultText').textContent=win?'جمعت طاقة المعبد وفتحت بوابة الكنز!':'حاول مرة أخرى واجمع نقاطًا أكثر.';overlay.style.display='grid'}
-function reset(){score=0;moves=START;selected=null;tool=null;busy=false;counts={scarab:3,ankh:3,hammer:3,eye:3};overlay.style.display='none';$('message').textContent='اسحب الجوهرة إلى جوهرة مجاورة لتكوين تطابق من 3 قطع أو أكثر';fresh()}
-function coords(el){let cell=el?.closest('.cell');return cell?{r:+cell.dataset.r,c:+cell.dataset.c}:null}
-board.addEventListener('pointerdown',e=>{let p=coords(e.target);if(!p||busy)return;pointer={...p,x:e.clientX,y:e.clientY};try{board.setPointerCapture(e.pointerId)}catch{}});
-board.addEventListener('pointerup',async e=>{if(!pointer||busy)return;let s=pointer;pointer=null;let dx=e.clientX-s.x,dy=e.clientY-s.y;if(Math.max(Math.abs(dx),Math.abs(dy))>12){let b={r:s.r+(Math.abs(dy)>Math.abs(dx)?Math.sign(dy):0),c:s.c+(Math.abs(dx)>=Math.abs(dy)?Math.sign(dx):0)};if(b.r>=0&&b.r<N&&b.c>=0&&b.c<N){if(tool)useTool(b);else await move(s,b)}return}let d=coords(document.elementFromPoint(e.clientX,e.clientY));if(!d)return;if(tool){useTool(d);return}if(!selected){selected=d;render()}else{let a=selected;selected=null;render();if(d.r!==a.r||d.c!==a.c)await move(a,d)}});
-function useTool(p){if(busy||!tool||counts[tool]<=0)return;let k=tool,v=grid[p.r][p.c];if(v===null)return;busy=true;tool=null;counts[k]--;if(k==='scarab')grid[p.r][p.c]=null;else if(k==='ankh')for(let c=0;c<N;c++)grid[p.r][c]=null;else if(k==='hammer')for(let r=Math.max(0,p.r-1);r<=Math.min(N-1,p.r+1);r++)for(let c=Math.max(0,p.c-1);c<=Math.min(N-1,p.c+1);c++)grid[r][c]=null;else{let t=kind(v);for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]!==null&&kind(grid[r][c])===t)grid[r][c]=null}moves--;score+=100;render();setTimeout(async()=>{refill();render();await resolve();busy=false;if(moves<=0&&score<GOAL)end(false)},180)}
-document.querySelectorAll('.tool').forEach(el=>el.onclick=()=>{if(busy)return;let k=el.dataset.tool;if(counts[k]<=0){$('message').textContent='انتهت شحنات الأداة';return}tool=tool===k?null:k;$('message').textContent=tool?'اختار موضع استخدام الأداة':'اسحب الجواهر لتطابقها';render()});
-$('restart').onclick=reset;$('again').onclick=reset;
-$('shuffle').onclick=()=>{if(busy)return;for(let r=0;r<N;r++)for(let c=0;c<N;c++)grid[r][c]=rand();let guard=0;while(matches().cells.length&&guard++<100)for(let [r,c] of matches().cells)grid[r][c]=rand();moves--;render();$('message').textContent='تم خلط الجواهر';if(moves<=0)end(false)};
-$('pause').onclick=()=>{if(busy)return;overlay.style.display='grid';$('resultTitle').textContent='استراحة المحارب';$('resultText').textContent='اللعبة متوقفة مؤقتًا.';$('again').textContent='متابعة';$('again').onclick=()=>{overlay.style.display='none';$('again').textContent='العب مرة أخرى';$('again').onclick=reset}};
-fresh();
+(()=> {
+const N=8, boardEl=document.getElementById('board'), movesEl=document.getElementById('moves'), goalEl=document.getElementById('goal'), hintEl=document.getElementById('hint'), progressEl=document.getElementById('progress');
+const colors=['ruby','sapphire','emerald','amethyst','amber','turquoise'];
+const palettes={
+ ruby:['#ffb0b4','#e52d48','#790b2a'],sapphire:['#b9edff','#1686dc','#07366e'],
+ emerald:['#c1ffd0','#20b875','#07543d'],amethyst:['#f0caff','#a44de0','#4a176f'],
+ amber:['#fff0a7','#e9a52c','#87440e'],turquoise:['#c6fff3','#19b9b0','#075e68']
+};
+const symbols={ruby:'◆',sapphire:'⬟',emerald:'⬢',amethyst:'✦',amber:'⬡',turquoise:'◈'};
+let cells=[],moves=25,goal=20,selected=null,drag=null,busy=false,boostMode=null,level=1;
+const rand=()=>colors[Math.floor(Math.random()*colors.length)];
+function gemSvg(type,special=''){
+ const c=palettes[type], shape=type==='ruby'?'M50 5 L88 32 L76 83 L50 96 L24 83 L12 32 Z':type==='sapphire'?'M50 4 L86 22 L94 62 L68 94 L32 94 L6 62 L14 22 Z':type==='emerald'?'M25 5 L75 5 L95 35 L75 91 L25 91 L5 35 Z':type==='amethyst'?'M50 3 L65 29 L96 37 L74 61 L79 94 L50 78 L21 94 L26 61 L4 37 L35 29 Z':type==='amber'?'M25 7 L75 7 L94 50 L75 93 L25 93 L6 50 Z':'M50 4 L91 30 L80 78 L50 96 L20 78 L9 30 Z';
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g${type}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset=".48" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><linearGradient id="shine${type}" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><path d="${shape}" fill="url(#g${type})" stroke="#fff" stroke-opacity=".65" stroke-width="3"/><path d="M50 5 L50 96 M12 32 L50 48 L88 32 M24 83 L50 48 L76 83" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M50 5 L12 32 L50 48 L88 32 Z" fill="url(#shine${type})" opacity=".8"/><path d="M21 28 L37 17" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/><path d="M50 48 L76 83 L50 96 Z" fill="#000" opacity=".12"/>${special?'<circle cx="50" cy="50" r="19" fill="#ffe6a1" stroke="#fff" stroke-width="3"/><path d="M50 30 L55 44 L70 50 L55 56 L50 70 L45 56 L30 50 L45 44Z" fill="#8a4c19"/>':''}</svg>`;
+}
+function makeCell(){return {type:rand(),special:''}}
+function idx(r,c){return r*N+c}
+function init(){cells=Array.from({length:N*N},makeCell);let found=true;while(found){const m=findMatches();found=m.size>0;if(found)for(const i of m)cells[i]=makeCell()}render()}
+function render(){
+ boardEl.innerHTML='';
+ cells.forEach((cell,i)=>{const d=document.createElement('div');d.className='tile'+(cell.special?' special':'');d.dataset.i=i;d.innerHTML=`<div class="gem">${gemSvg(cell.type,cell.special)}</div>`;boardEl.appendChild(d)});
+}
+function findMatches(){
+ const m=new Set();
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const i=idx(r,c),t=cells[i]?.type;if(!t)continue;
+  if(c< N-2&&cells[i+1]?.type===t&&cells[i+2]?.type===t){let k=c;while(k<N&&cells[idx(r,k)]?.type===t)m.add(idx(r,k++))}
+  if(r<N-2&&cells[i+N]?.type===t&&cells[i+2*N]?.type===t){let k=r;while(k<N&&cells[idx(k,c)]?.type===t)m.add(idx(k++,c))}
+ }return m;
+}
+function adjacent(a,b){return Math.abs(Math.floor(a/N)-Math.floor(b/N))+Math.abs(a%N-b%N)===1}
+function swap(a,b){[cells[a],cells[b]]=[cells[b],cells[a]]}
+function sparks(i){const el=boardEl.children[i];if(!el)return;const rect=el.getBoundingClientRect();for(let n=0;n<7;n++){const s=document.createElement('i');s.className='spark';s.style.left=(rect.left+rect.width/2)+'px';s.style.top=(rect.top+rect.height/2)+'px';s.style.setProperty('--dx',(Math.random()*90-45)+'px');s.style.setProperty('--dy',(Math.random()*-90-10)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),550)}}
+function pause(ms){return new Promise(r=>setTimeout(r,ms))}
+async function resolveMatches(initial=true){
+ let combo=0;
+ while(true){const m=findMatches();if(!m.size)break;combo++;
+  for(const i of m){sparks(i);boardEl.children[i]?.classList.add('pop')}
+  goal=Math.max(0,goal-m.size);goalEl.textContent=goal;progressEl.style.width=((20-goal)/20*100)+'%';hintEl.textContent=combo>1?'سلسلة تطابقات! كنز إضافي يتكشف':'تطابق رائع!';await pause(330);
+  // Create a distinct power stone when a match has 4+ gems.
+  const indices=[...m];const specialIndex=indices[Math.floor(indices.length/2)];
+  for(const i of m)cells[i]=makeCell();
+  if(indices.length>=4)cells[specialIndex]={type:'amber',special:indices.length>=5?'burst':'line'};
+  collapse();render();await pause(180);
+ }
+ if(goal===0){showModal('انتصار ملكي!','لقد جمعت الكنز المطلوب. هل تريد بدء مرحلة جديدة؟','مرحلة جديدة')}
+ else if(moves<=0){showModal('انتهت الحركات','لم يكتمل الهدف هذه المرة. أعد المحاولة واكتشف سر المعبد.','إعادة المحاولة')}
+}
+function collapse(){for(let c=0;c<N;c++){let stack=[];for(let r=N-1;r>=0;r--){let v=cells[idx(r,c)];if(v)stack.push(v)}while(stack.length<N)stack.push(makeCell());for(let r=N-1;r>=0;r--)cells[idx(r,c)]=stack[N-1-r]}}
+async function attempt(a,b){if(busy||!adjacent(a,b))return;busy=true;swap(a,b);render();await pause(90);if(findMatches().size){moves--;movesEl.textContent=moves;await resolveMatches()}else{swap(a,b);render();hintEl.textContent='هذا التبديل لا يصنع تطابقًا؛ جرّب حركة أخرى'}busy=false}
+function showModal(title,msg,btn){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=msg;document.getElementById('modalBtn').textContent=btn;document.getElementById('modal').classList.add('show')}
+document.getElementById('modalBtn').onclick=()=>{document.getElementById('modal').classList.remove('show');if(goal===0){level++;document.getElementById('level').textContent=String(level).padStart(2,'0')}moves=25;goal=20;movesEl.textContent=moves;goalEl.textContent=goal;progressEl.style.width='0%';init()};
+function point(e){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tile');return el?Number(el.dataset.i):null}
+boardEl.addEventListener('pointerdown',e=>{if(busy)return;const i=point(e);if(i===null)return;if(boostMode){useBoost(boostMode,i);return}drag={start:i,last:i,x:e.clientX,y:e.clientY};boardEl.setPointerCapture(e.pointerId);boardEl.children[i].classList.add('drag-source')});
+boardEl.addEventListener('pointermove',e=>{if(!drag)return;const target=point(e);if(target!==null&&target!==drag.last&&adjacent(drag.start,target)){drag.last=target;const a=boardEl.children[drag.start],b=boardEl.children[target];if(a&&b){a.classList.remove('selected');b.classList.add('selected')}}});
+boardEl.addEventListener('pointerup',async e=>{if(!drag)return;const d=drag;drag=null;[...boardEl.children].forEach(x=>x.classList.remove('drag-source','selected'));const end=point(e);if(end!==null&&end!==d.start&&adjacent(d.start,end))await attempt(d.start,end);else hintEl.textContent='اسحب جوهرة إلى جوهرة مجاورة'});
+boardEl.addEventListener('pointercancel',()=>{drag=null;[...boardEl.children].forEach(x=>x.classList.remove('drag-source','selected'))});
+async function useBoost(kind,i){if(busy)return;busy=true;boostMode=null;hintEl.textContent='قوة فرعونية!';if(kind==='hammer'){sparks(i);cells[i]=makeCell()}else if(kind==='row'){const r=Math.floor(i/N);for(let c=0;c<N;c++){sparks(idx(r,c));cells[idx(r,c)]=makeCell()}}else{for(let j=cells.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[cells[j],cells[k]]=[cells[k],cells[j]]}}
+ moves=Math.max(0,moves-1);movesEl.textContent=moves;render();await resolveMatches();busy=false}
+document.querySelectorAll('[data-boost]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;boostMode=b.dataset.boost;hintEl.textContent='المس الجوهرة أو الصف لاستخدام الأداة';}));
+init();
 })();
 </script>
-</body>
-</html>
+</body></html>
